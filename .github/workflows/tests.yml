@@ -1,0 +1,28 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Cache Nand2Tetris toolchain
+        uses: actions/cache@v4
+        with:
+          path: .n2t
+          key: n2t-web-ide-52611ad9
+      - name: Build Nand2Tetris toolchain
+        run: bash scripts/setup.sh
+      - name: Run tests
+        run: node scripts/run-tests.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: test-results.json

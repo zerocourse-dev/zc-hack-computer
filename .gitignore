@@ -1,0 +1,6 @@
+.n2t/
+test-results.json
+*.hack
+!projects/06/expected/*.hack
+out/
+node_modules/
